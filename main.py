@@ -7,8 +7,8 @@ from bs4 import BeautifulSoup
 # Telegram 設定
 # =========================
 
-BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+BOT_TOKEN = os.getenv("9172420472: AAHTSTJ75SIQEM0P1BHRmViZ3uhIHsBn2mA")
+CHAT_ID = os.getenv("9193671045")
 
 # =========================
 # 台北市天氣設定
