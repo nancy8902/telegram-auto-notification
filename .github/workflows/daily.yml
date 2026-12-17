@@ -1,0 +1,38 @@
+
+name: Daily Telegram Notification
+
+on:
+  schedule:
+    # 每天台灣時間早上 07:17 執行
+    - cron: '17 23 * * *'
+
+  # 允許手動測試
+  workflow_dispatch:
+
+jobs:
+  run-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 下載 GitHub 專案
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 安裝 Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 安裝所需套件
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # 執行 Python 程式
+      - name: Run notification program
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python main.py
